@@ -10,6 +10,8 @@ import Fournisseurs from "./pages/Fournisseurs";
 import MouvementStock from "./pages/MouvementStock";
 import SessionTimeout from "./components/SessionTimeout";
 import PrivateRoute from "./components/PrivateRoute";
+import Register from "./pages/Register";
+
 
 import AjouterProduit from "./pages/AjouterProduit";
 import ModifierProduit from "./pages/ModifierProduit";
@@ -29,6 +31,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        <Route
+          path="/register"
+          element={<Register />}
+        />
         <Route path="/produits" element={<Produits />} />
         <Route
           path="/dashboard"
