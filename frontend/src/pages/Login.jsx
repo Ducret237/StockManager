@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 import "./Login.css";
+
 
 function Login() {
   const navigate = useNavigate();
@@ -360,6 +361,15 @@ function Login() {
 
             </form>
 
+            <div className="login-register">
+              <span>
+                Vous n'avez pas encore de compte ?
+              </span>
+
+              <Link to="/register">
+                Créer un compte
+              </Link>
+            </div>
 
             <div className="login-security">
 
