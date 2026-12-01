@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.db import transaction
 from rest_framework import serializers
 from .models import Categorie, Fournisseur, Produit, MouvementStock
@@ -182,13 +183,43 @@ class MouvementStockSerializer(serializers.ModelSerializer):
 
 
 class RegisterSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(
+        max_length=150,
+        validators=[
+            UnicodeUsernameValidator(
+                message=(
+                    "Le nom d'utilisateur ne peut contenir que des lettres, "
+                    "des chiffres et les caractères @/./+/-/_ ."
+                )
+            )
+        ],
+        error_messages={
+            "blank": "Le nom d'utilisateur est obligatoire.",
+            "required": "Le nom d'utilisateur est obligatoire.",
+            "max_length": "Le nom d'utilisateur ne peut pas dépasser 150 caractères.",
+        },
+    )
+    email = serializers.EmailField(
+        error_messages={
+            "blank": "Le courriel est obligatoire.",
+            "invalid": "Veuillez saisir une adresse courriel valide.",
+            "required": "Le courriel est obligatoire.",
+        }
+    )
     password = serializers.CharField(
         write_only=True,
-        min_length=8
+        min_length=8,
+        error_messages={
+            "min_length": "Le mot de passe doit contenir au moins 8 caractères.",
+            "required": "Le mot de passe est obligatoire.",
+        },
     )
 
     confirm_password = serializers.CharField(
-        write_only=True
+        write_only=True,
+        error_messages={
+            "required": "La confirmation du mot de passe est obligatoire.",
+        },
     )
 
     class Meta:
