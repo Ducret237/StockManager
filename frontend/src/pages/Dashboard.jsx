@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api";
 
@@ -13,45 +13,66 @@ function Dashboard() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [user, setUser] = useState(null);
+
+  const chargerDashboard = useCallback(async () => {
+    try {
+      const [
+        produitsResponse,
+        categoriesResponse,
+        fournisseursResponse,
+        mouvementsResponse,
+      ] = await Promise.all([
+        api.get("produits/"),
+        api.get("categories/"),
+        api.get("fournisseurs/"),
+        api.get("mouvements/"),
+      ]);
+
+      setProduits(produitsResponse.data);
+      setCategories(categoriesResponse.data);
+      setFournisseurs(fournisseursResponse.data);
+      setMouvements(mouvementsResponse.data);
+    } catch (error) {
+      console.error(
+        "Erreur chargement dashboard :",
+        error
+      );
+
+      setError(
+        "Impossible de charger les données du tableau de bord."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const chargerUtilisateur = useCallback(async () => {
+    try {
+      const response = await api.get("me/");
+
+      console.log(
+        "Utilisateur connecté :",
+        response.data
+      );
+
+      setUser(response.data);
+    } catch (error) {
+      console.error(
+        "Erreur récupération utilisateur :",
+        error.response?.data || error
+      );
+    }
+  }, []);
 
   useEffect(() => {
-    async function chargerDashboard() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const [
-          produitsResponse,
-          categoriesResponse,
-          fournisseursResponse,
-          mouvementsResponse,
-        ] = await Promise.all([
-          api.get("produits/"),
-          api.get("categories/"),
-          api.get("fournisseurs/"),
-          api.get("mouvements/"),
-        ]);
-
-        setProduits(produitsResponse.data);
-        setCategories(categoriesResponse.data);
-        setFournisseurs(fournisseursResponse.data);
-        setMouvements(mouvementsResponse.data);
-      } catch (error) {
-        console.error(
-          "Erreur lors du chargement du tableau de bord :",
-          error
-        );
-
-        setError(
-          "Impossible de charger les données du tableau de bord."
-        );
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    chargerDashboard();
-  }, []);
+    void Promise.resolve().then(() =>
+      Promise.all([
+        chargerDashboard(),
+        chargerUtilisateur(),
+      ])
+    );
+  }, [chargerDashboard, chargerUtilisateur]);
 
   function afficherType(type) {
     if (type === "ENTREE") {
@@ -108,11 +129,12 @@ function Dashboard() {
             VUE D'ENSEMBLE
           </span>
 
-          <h1>Tableau de bord</h1>
+          <h1>
+            Bonjour {user?.username || ""} 👋
+          </h1>
 
           <p>
-            Suivez l'état de votre inventaire et
-            vos activités récentes.
+            Voici un aperçu de votre inventaire aujourd'hui.
           </p>
         </div>
       </div>
