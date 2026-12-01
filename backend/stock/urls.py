@@ -9,7 +9,9 @@ from .views import (
     ProduitDetail,
     MouvementStockList,
 )
+from .views import RegisterView
 
+from .views import CurrentUserView
 
 urlpatterns = [
 
@@ -57,5 +59,17 @@ urlpatterns = [
         "mouvements/",
         MouvementStockList.as_view(),
         name="mouvement-list"
+    ),
+    # urls for user registration
+    path(
+    "register/",
+    RegisterView.as_view(),
+    name="register"
+   ),
+    # url for retrieving current user information
+    path(
+        "user/",
+        CurrentUserView.as_view(),
+        name="current-user"
     ),
 ]
