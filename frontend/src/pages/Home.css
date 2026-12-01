@@ -1,0 +1,858 @@
+/* =========================================
+   PAGE
+========================================= */
+
+.home-page {
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(49, 211, 121, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #055f38 0%,
+      #087544 45%,
+      #0aa85d 100%
+    );
+
+  color: white;
+
+  padding: 80px 30px 90px;
+}
+
+
+/* vague décorative */
+
+.home-hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 900px;
+  height: 400px;
+
+  right: -250px;
+  bottom: -220px;
+
+  background:
+    rgba(23, 222, 123, 0.25);
+
+  border-radius: 50%;
+}
+
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 1350px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(420px, 0.95fr);
+
+  align-items: center;
+  gap: 70px;
+}
+
+
+/* =========================================
+   TEXTE HERO
+========================================= */
+
+.home-badge {
+  display: inline-flex;
+
+  padding: 8px 16px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.25);
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.1);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  margin-bottom: 24px;
+}
+
+
+.home-hero-text h1 {
+  margin: 0;
+
+  max-width: 720px;
+
+  font-size: clamp(
+    48px,
+    5vw,
+    76px
+  );
+
+  line-height: 0.98;
+
+  font-weight: 800;
+
+  letter-spacing: -2px;
+}
+
+
+.home-hero-text h1 span {
+  display: block;
+
+  margin-top: 8px;
+
+  color: white;
+}
+
+
+.home-description {
+  max-width: 650px;
+
+  margin: 26px 0 0;
+
+  font-size: 21px;
+  line-height: 1.55;
+
+  color:
+    rgba(255, 255, 255, 0.88);
+}
+
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+.home-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 32px;
+}
+
+
+.home-primary-button {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 15px 24px;
+
+  border-radius: 10px;
+
+  background: white;
+
+  color: #087544;
+
+  text-decoration: none;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  box-shadow:
+    0 12px 30px
+    rgba(0, 0, 0, 0.15);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.home-primary-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 16px 35px
+    rgba(0, 0, 0, 0.2);
+}
+
+
+.home-secondary-button {
+  padding: 14px 20px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.4);
+
+  border-radius: 10px;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-weight: 600;
+}
+
+
+.home-secondary-button:hover {
+  background:
+    rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================================
+   AVANTAGES HERO
+========================================= */
+
+.home-hero-benefits {
+  display: flex;
+  gap: 30px;
+
+  margin-top: 48px;
+}
+
+
+.hero-benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.hero-benefit > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.14);
+
+  font-size: 20px;
+}
+
+
+.hero-benefit div {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.hero-benefit strong {
+  font-size: 14px;
+}
+
+
+.hero-benefit small {
+  margin-top: 3px;
+
+  color:
+    rgba(255, 255, 255, 0.68);
+}
+
+
+/* =========================================
+   VISUEL DASHBOARD
+========================================= */
+
+.home-hero-visual {
+  position: relative;
+}
+
+
+.inventory-visual {
+  position: relative;
+  z-index: 3;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.25);
+
+  border-radius: 22px;
+
+  background:
+    rgba(255, 255, 255, 0.97);
+
+  color: #111827;
+
+  box-shadow:
+    0 30px 60px
+    rgba(0, 0, 0, 0.25);
+
+  transform:
+    perspective(1200px)
+    rotateY(-3deg)
+    rotateX(1deg);
+}
+
+
+.visual-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 22px;
+
+  border-bottom:
+    1px solid #e5e7eb;
+}
+
+
+.visual-top > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.visual-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  border-radius: 8px;
+
+  background: #0b8c50;
+
+  color: white;
+
+  font-size: 20px;
+}
+
+
+.visual-status {
+  color: #118b4f;
+  font-size: 13px;
+}
+
+
+.visual-content {
+  display: flex;
+  min-height: 360px;
+}
+
+
+.visual-sidebar {
+  width: 65px;
+
+  padding: 22px 12px;
+
+  background: #073c2b;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.sidebar-item {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  color: white;
+}
+
+
+.sidebar-item.active {
+  background: #0caa60;
+}
+
+
+.visual-dashboard {
+  flex: 1;
+
+  padding: 25px;
+
+  background: #f7faf8;
+}
+
+
+.visual-title {
+  margin: 0 0 20px;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+
+.visual-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+
+.visual-stats > div {
+  padding: 14px;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+.visual-stats span {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+
+.visual-stats strong {
+  margin-top: 6px;
+
+  font-size: 22px;
+  color: #0b8c50;
+}
+
+
+/* graphique */
+
+.visual-chart {
+  height: 130px;
+
+  margin-top: 22px;
+
+  padding:
+    15px 20px 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+
+.chart-bar {
+  flex: 1;
+
+  min-height: 20px;
+
+  border-radius:
+    5px 5px 0 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #21c875,
+      #087544
+    );
+}
+
+
+/* mouvement mini */
+
+.visual-movements {
+  margin-top: 16px;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+}
+
+
+.visual-movements div {
+  padding: 11px 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 12px;
+
+  border-bottom:
+    1px solid #eee;
+}
+
+
+.visual-movements div:last-child {
+  border-bottom: 0;
+}
+
+
+.visual-movements strong {
+  margin-left: auto;
+}
+
+
+.movement-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+
+.movement-dot.green {
+  background: #21b76d;
+}
+
+
+.movement-dot.red {
+  background: #e34b4b;
+}
+
+
+/* =========================================
+   CARTONS DECORATIFS
+========================================= */
+
+.home-boxes {
+  position: absolute;
+
+  right: -35px;
+  bottom: -55px;
+
+  display: flex;
+  align-items: flex-end;
+
+  z-index: 4;
+}
+
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f7b65c,
+      #dc7f2c
+    );
+
+  box-shadow:
+    0 12px 25px
+    rgba(0, 0, 0, 0.2);
+}
+
+
+.box-1 {
+  width: 80px;
+  height: 75px;
+}
+
+
+.box-2 {
+  width: 95px;
+  height: 90px;
+
+  margin-left: -12px;
+}
+
+
+.box-3 {
+  width: 70px;
+  height: 65px;
+
+  margin-left: -10px;
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.home-features {
+  padding: 50px 30px;
+
+  background: #f6f8f7;
+
+  color: #152018;
+}
+
+
+.home-section-title {
+  max-width: 700px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+}
+
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 18px;
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(10, 139, 80, 0.18);
+  border-radius: 999px;
+
+  background: rgba(10, 139, 80, 0.07);
+
+  color: #07834a;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+
+.home-section-title h2 {
+  margin: 12px 0;
+
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+
+.home-section-title p {
+  margin: 0;
+
+  color: #657068;
+
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+
+.features-grid {
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+
+.feature-card {
+  padding: 28px;
+
+  border:
+    1px solid #e2e8e4;
+
+  border-radius: 16px;
+
+  background: white;
+
+  box-shadow:
+    0 8px 25px
+    rgba(25, 60, 40, 0.06);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.feature-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 15px 35px
+    rgba(25, 60, 40, 0.11);
+}
+
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #def7e8;
+
+  font-size: 24px;
+}
+
+
+.feature-card h3 {
+  margin:
+    20px 0 10px;
+
+  font-size: 18px;
+}
+
+
+.feature-card p {
+  margin: 0;
+
+  color: #68736b;
+
+  line-height: 1.6;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   BARRE AVANTAGES
+========================================= */
+
+.home-benefits {
+  max-width: 1250px;
+
+  margin:
+    0 auto 70px;
+
+  padding:
+    20px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  border-radius: 14px;
+
+  background:
+    #eaf8f0;
+
+  color: #175c38;
+}
+
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.benefit-item span {
+  font-size: 20px;
+}
+
+
+.benefit-separator {
+  width: 1px;
+  height: 28px;
+
+  background: #bbdcca;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .home-hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero-visual {
+    max-width: 700px;
+  }
+
+  .features-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 750px) {
+
+  .home-hero {
+    padding:
+      55px 20px 70px;
+  }
+
+  .home-hero-text h1 {
+    font-size: 46px;
+  }
+
+  .home-description {
+    font-size: 18px;
+  }
+
+  .home-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-primary-button,
+  .home-secondary-button {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .home-hero-benefits {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .visual-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-benefits {
+    margin:
+      0 20px 50px;
+
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .benefit-separator {
+    display: none;
+  }
+
+}
+
+.home-hero-text h1 {
+  color: white;
+}
+
+.home-hero-text h1 span {
+  color: white;
+}

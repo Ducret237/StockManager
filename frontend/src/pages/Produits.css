@@ -1,0 +1,368 @@
+/* =========================================================
+   PRODUITS — STOCKMANAGER PREMIUM
+========================================================= */
+
+.produits-page {
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+  padding: 42px 32px 70px;
+}
+
+
+/* =========================================================
+   EN-TÊTE
+========================================================= */
+
+.produits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 25px;
+
+  margin-bottom: 30px;
+}
+
+
+.produits-header h1 {
+  margin: 0;
+
+  color: #17231c;
+
+  font-size: 40px;
+  font-weight: 800;
+
+  letter-spacing: -1.2px;
+}
+
+
+.produits-header p {
+  margin: 8px 0 0;
+
+  color: #748078;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   BOUTON AJOUTER
+========================================================= */
+
+.produits-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 46px;
+
+  padding: 11px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #055f38,
+      #0aaa60
+    );
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 8px 20px
+    rgba(8, 117, 68, 0.18);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.produits-add-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px
+    rgba(8, 117, 68, 0.25);
+}
+
+
+/* =========================================================
+   TABLEAU
+========================================================= */
+
+.produits-table-container {
+  width: 100%;
+
+  overflow-x: auto;
+
+  background: white;
+
+  border: 1px solid #e1e8e4;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 25px
+    rgba(25, 61, 42, 0.07);
+}
+
+
+.produits-table {
+  width: 100%;
+
+  min-width: 1000px;
+
+  border-collapse: collapse;
+}
+
+
+/* =========================================================
+   EN-TÊTE TABLEAU
+========================================================= */
+
+.produits-table thead {
+  background: #f1f6f3;
+}
+
+
+.produits-table th {
+  padding: 16px 18px;
+
+  color: #506057;
+
+  text-align: left;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.45px;
+
+  border-bottom: 1px solid #dfe7e2;
+}
+
+
+/* =========================================================
+   CELLULES
+========================================================= */
+
+.produits-table td {
+  padding: 18px;
+
+  border-bottom: 1px solid #edf1ef;
+
+  color: #445149;
+
+  font-size: 14px;
+
+  vertical-align: middle;
+}
+
+
+.produits-table tbody tr {
+  transition:
+    background 0.15s ease;
+}
+
+
+.produits-table tbody tr:hover {
+  background: #f8fbf9;
+}
+
+
+.produits-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* Nom du produit */
+
+.produits-table td:first-child {
+  color: #17231c;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   BADGES DE STOCK
+========================================================= */
+
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 90px;
+
+  padding: 6px 11px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+
+.stock-normal {
+  background: #e4f6eb;
+
+  color: #147747;
+
+  border: 1px solid #c2e7d0;
+}
+
+
+.stock-faible {
+  background: #fff4df;
+
+  color: #a56708;
+
+  border: 1px solid #f0d19a;
+}
+
+
+.stock-rupture {
+  background: #fdeaea;
+
+  color: #bc3434;
+
+  border: 1px solid #f0c5c5;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.produits-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  white-space: nowrap;
+}
+
+
+/* Modifier */
+
+.produits-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+
+  padding: 8px 13px;
+
+  border: 1px solid #cfe0d7;
+
+  border-radius: 8px;
+
+  background: #eef8f2;
+
+  color: #087544;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.produits-edit-button:hover {
+  background: #dff2e7;
+
+  transform: translateY(-1px);
+}
+
+
+/* Supprimer */
+
+.produits-delete-button {
+  min-height: 36px;
+
+  padding: 8px 13px;
+
+  border: 1px solid #efc6c6;
+
+  border-radius: 8px;
+
+  background: #fff4f4;
+
+  color: #c43e3e;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.produits-delete-button:hover {
+  background: #ffe7e7;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MESSAGE VIDE
+========================================================= */
+
+.produits-empty {
+  padding: 50px 25px;
+
+  text-align: center;
+
+  color: #718078;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .produits-page {
+    padding: 30px 18px 50px;
+  }
+
+  .produits-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .produits-header h1 {
+    font-size: 34px;
+  }
+
+  .produits-add-button {
+    width: 100%;
+  }
+
+}

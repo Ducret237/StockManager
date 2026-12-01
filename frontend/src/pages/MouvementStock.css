@@ -1,0 +1,292 @@
+/* =========================================================
+   MOUVEMENTS DE STOCK — STOCKMANAGER PREMIUM
+========================================================= */
+
+.mouvements-page {
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+  padding: 42px 32px 70px;
+}
+
+
+/* =========================================================
+   EN-TÊTE
+========================================================= */
+
+.mouvements-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 24px;
+
+  margin-bottom: 30px;
+}
+
+
+.mouvements-header h1 {
+  margin: 0;
+
+  color: #17231c;
+
+  font-size: 40px;
+  font-weight: 800;
+
+  letter-spacing: -1.2px;
+}
+
+
+.mouvements-header p {
+  margin: 8px 0 0;
+
+  color: #748078;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   BOUTON AJOUTER
+========================================================= */
+
+.mouvements-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+
+  padding: 11px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #055f38,
+      #0aaa60
+    );
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 8px 20px rgba(8, 117, 68, 0.18);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.mouvements-add-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(8, 117, 68, 0.25);
+}
+
+
+/* =========================================================
+   TABLEAU
+========================================================= */
+
+.mouvements-table-container {
+  width: 100%;
+
+  overflow-x: auto;
+
+  background: white;
+
+  border: 1px solid #e1e8e4;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 25px rgba(25, 61, 42, 0.07);
+}
+
+
+.mouvements-table {
+  width: 100%;
+
+  min-width: 900px;
+
+  border-collapse: collapse;
+}
+
+
+/* =========================================================
+   EN-TÊTE DU TABLEAU
+========================================================= */
+
+.mouvements-table thead {
+  background: #f1f6f3;
+}
+
+
+.mouvements-table th {
+  padding: 16px 18px;
+
+  color: #506057;
+
+  text-align: left;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.45px;
+
+  border-bottom: 1px solid #dfe7e2;
+}
+
+
+/* =========================================================
+   CELLULES
+========================================================= */
+
+.mouvements-table td {
+  padding: 18px;
+
+  color: #445149;
+
+  font-size: 14px;
+
+  border-bottom: 1px solid #edf1ef;
+
+  vertical-align: middle;
+}
+
+
+.mouvements-table tbody tr {
+  transition:
+    background 0.15s ease;
+}
+
+
+.mouvements-table tbody tr:hover {
+  background: #f8fbf9;
+}
+
+
+.mouvements-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* Produit */
+
+.mouvements-table td:nth-child(2) {
+  color: #17231c;
+
+  font-weight: 700;
+}
+
+
+/* Quantité */
+
+.mouvements-table td:nth-child(3) {
+  font-weight: 700;
+
+  color: #34443b;
+}
+
+
+/* Utilisateur */
+
+.mouvements-table td:last-child {
+  color: #5f6b64;
+}
+
+
+/* =========================================================
+   BADGES TYPE MOUVEMENT
+========================================================= */
+
+.mouvement-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 78px;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+
+/* Entrée */
+
+.mouvement-entree {
+  background: #e5f7ed;
+
+  color: #157649;
+
+  border: 1px solid #bfe5ce;
+}
+
+
+/* Sortie */
+
+.mouvement-sortie {
+  background: #fdecec;
+
+  color: #c13c3c;
+
+  border: 1px solid #efc4c4;
+}
+
+
+/* =========================================================
+   ÉTAT VIDE
+========================================================= */
+
+.mouvements-empty {
+  padding: 50px 25px;
+
+  text-align: center;
+
+  color: #718078;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .mouvements-page {
+    padding:
+      30px 18px 50px;
+  }
+
+  .mouvements-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .mouvements-header h1 {
+    font-size: 34px;
+  }
+
+  .mouvements-add-button {
+    width: 100%;
+  }
+
+}

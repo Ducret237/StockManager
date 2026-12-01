@@ -1,0 +1,25 @@
+# Environnements virtuels Python
+.venv/
+venv/
+
+# Dépendances React
+node_modules/
+
+# Variables d'environnement privées
+.env
+.env.*
+!.env.example
+
+# Bases de données locales
+*.sqlite3
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Fichiers générés par Vite
+dist/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
