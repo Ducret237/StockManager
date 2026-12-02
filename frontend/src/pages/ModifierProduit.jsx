@@ -108,7 +108,7 @@ function ModifierProduit() {
     try {
       setSaving(true);
  
-      await api.patch(
+      await api.put(
         `produits/${id}/`,
         {
           nom: nom.trim(),
