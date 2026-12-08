@@ -68,7 +68,7 @@ urlpatterns = [
    ),
     # url for retrieving current user information
     path(
-        "user/",
+        "me/",
         CurrentUserView.as_view(),
         name="current-user"
     ),

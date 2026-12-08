@@ -293,6 +293,31 @@ class ProduitDetail(APIView):
             status=status.HTTP_400_BAD_REQUEST
         )
 
+    def patch(self, request, pk):
+        produit = self.get_object(pk)
+
+        if produit is None:
+            return Response(
+                {"detail": "Produit introuvable."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        serializer = ProduitSerializer(
+            produit,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
     def delete(self, request, pk):
         produit = self.get_object(pk)
 
